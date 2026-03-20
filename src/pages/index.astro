@@ -1,57 +1,183 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import StringArt from '../components/geometry/StringArt.vue';
-import ProjectCard from '../components/projects/ProjectCard.astro';
-import Button from '../components/common/Button.astro';
 ---
 
-<MainLayout title="Mi Portafolio | Inicio">
-  <section class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 min-h-[70vh]">
-    <div class="flex-1 space-y-6">
-      <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-tight">
-        Hola, soy <br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-500">Desarrollador</span>
-      </h1>
-      <p class="text-xl text-slate-400 max-w-xl leading-relaxed">
-        Construyo experiencias web dinámicas usando tecnologías modernas como Astro, Vue.js y Tailwind CSS. 
-        Creo en la intersección donde la lógica profunda y el diseño exquisito convergen.
-      </p>
-      <div class="flex flex-wrap gap-4 pt-4">
-        <Button href="#proyectos" variant="primary">Ver Proyectos</Button>
-        <Button href="#contacto" variant="outline">Contacto</Button>
-      </div>
-    </div>
-    
-    <div class="flex-1 w-full max-w-[500px] aspect-square relative flex items-center justify-center">
-      <!-- StringArt Vue Component for Interactive Geometry -->
-      <StringArt client:load />
-    </div>
-  </section>
+<MainLayout>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[921px] flex flex-col items-center justify-center overflow-hidden px-8">
+  <!-- StringArt Component acting as the Hero Background -->
+  <StringArt client:load />
 
-  <section id="proyectos" class="mt-32">
-    <h2 class="text-3xl font-bold mb-12 flex items-center gap-4">
-      <span class="w-8 h-[2px] bg-blue-500 rounded-full"></span>
-      Trabajos Destacados
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <ProjectCard 
-        title="Sursum" 
-        description="Plataforma de gestión de recursos humanos y analítica de talento."
-        tags={['Vue.js', 'Tailwind CSS', 'Astro']}
-        link="#"
-      />
-      <ProjectCard 
-        title="Dashboard Financiero" 
-        description="Aplicación interactiva para control de gastos personales y proyecciones de inversión."
-        tags={['React', 'Next.js', 'PostgreSQL']}
-        link="#"
-      />
-      <ProjectCard 
-        title="E-Commerce Minimalista" 
-        description="Experiencia de compra ultrarrápida y optimizada enfocada en la conversión."
-        tags={['SvelteKit', 'Stripe', 'Tailwind']}
-        link="#"
-      />
+  <!-- <div class="absolute inset-0 string-art opacity-40"></div> (Replaced by StringArt) -->
+  <div class="absolute inset-0 diagonal-lines mix-blend-overlay opacity-30 pointer-events-none -z-[5]"></div>
+  
+  <div class="relative z-10 text-center max-w-6xl pointer-events-none">
+    <span class="font-label text-[10px] tracking-[0.4em] uppercase text-primary mb-8 block opacity-80">ESTABLISHED MMXXIV</span>
+    <h1 class="font-headline text-5xl md:text-8xl lg:text-9xl font-extrabold tracking-[0.1em] uppercase leading-none text-white drop-shadow-2xl">
+      KINETIC<br/>MONOLITH
+    </h1>
+    <p class="mt-12 text-secondary-fixed max-w-xl mx-auto font-light leading-relaxed tracking-wide opacity-80 drop-shadow-lg">
+      A study in architectural digital structures. We build precision interfaces for the next generation of mathematical design.
+    </p>
+    <div class="mt-16 flex justify-center pointer-events-auto">
+      <button class="bg-primary text-on-primary px-10 py-4 font-label text-[10px] tracking-[0.2em] uppercase font-bold hover:px-12 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        Explore Works
+      </button>
     </div>
-  </section>
+  </div>
+  
+  <!-- Absolute Coordinate Markers -->
+  <div class="absolute bottom-12 left-12 font-label text-[9px] text-primary/40 tracking-[0.3em] uppercase pointer-events-none">
+    LAT: 52.5200° N <br/> LON: 13.4050° E
+  </div>
+  <div class="absolute top-32 right-12 font-label text-[9px] text-primary/40 tracking-[0.3em] uppercase rotate-90 origin-right pointer-events-none">
+    STRUCTURAL_DYNAMICS_V2.0
+  </div>
+</section>
+
+<!-- Bento Grid Projects Section -->
+<section class="px-8 py-24 max-w-7xl mx-auto relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 bg-background/50 backdrop-blur-sm p-4 rounded-tl-xl">
+<div class="max-w-md">
+<span class="font-label text-[10px] tracking-[0.3em] uppercase text-primary">01 / PROJECTS</span>
+<h2 class="font-headline text-4xl font-light tracking-[0.05em] mt-4 uppercase">Selected Artifacts</h2>
+</div>
+<div class="text-neutral-500 font-label text-[10px] tracking-[0.1em] mt-4 md:mt-0">VIEW ALL PROJECT DATA (14)</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 relative z-10">
+<!-- Large Project 1 -->
+<div class="md:col-span-8 group relative aspect-video bg-surface-container overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-out-expo scale-105 group-hover:scale-100" alt="Minimalist abstract digital landscape with glowing cyan lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCohRt9U87fRwZcbjnrtNoKSdzZdAmyZ-A_UEiA9B3X8ozrcfpk3hsHLX5peS6RE-dedKonj3qxfGmaWrPXhtcKJ9ZQdDxYkQR1d-INSzF1v7f83Frl67SumVml8-h9jIJ3VmxZ32G86irPaZ-5XCTIW5CJIWLser9w3p7i_M-y6wzMVrRSSavcOOgMwrH3yu8tftWBiHPzANZFhrhoPzXt5Q3YVa5z1WDfSeLU_kONSJ0m_BekrB2mOf2m0LjdpGyXu6YdcZimmiH1"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-8 left-8">
+<span class="font-label text-[9px] tracking-[0.2em] text-primary mb-2 block">2024 / ARCHITECTURE</span>
+<h3 class="font-headline text-2xl font-light uppercase tracking-widest text-white">Project_Neon_Void</h3>
+</div>
+<div class="absolute top-8 right-8 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-3xl">north_east</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="md:col-span-4 group relative bg-surface-container-high overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover grayscale opacity-20 group-hover:opacity-60 transition-all duration-700" alt="Abstract geometric shapes in dark gray and black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO0qAEWXe9gaXwzYQTxRABRiKYbXXP1Te9MIjWwkDlQmU1s8x6dDQQpznu8q8VGPMvR6ydDEcVcHLGBFzolB6dxr-iwO4lQjNdsoluXv_NRHfh1D_3WgJ3xbjombfMRIITaYh4aitl-hlRTzQTc5OaVPij7pUBf-1FAa5s18_UOnJk2ZJykBB_36L1uQRq68EzMB9JJZyGEAvti_KKwQdsX3R46LbfthY1Q0q9EKL4UHouMOjn3KuL8RJXwQmQQhi6qbEZecfTkhev"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<span class="font-label text-[9px] tracking-[0.2em] text-primary mb-2 block">2023 / INTERFACE</span>
+<h3 class="font-headline text-lg font-light uppercase tracking-widest text-white">Grid_System_Alpha</h3>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="md:col-span-4 group relative bg-surface-container-high overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover grayscale opacity-20 group-hover:opacity-60 transition-all duration-700" alt="Modern minimalist architectural concrete structure" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxudJaSVgSPuC_BH5hWsiLd1D4jXr3wPvwJSeJBqx_TDQxo-56kPWDYfOGvp8cyKArNfbvzLKN3kSAj7ObOOMd14rk5AbWX53d3GX4sWERUynfNWTUIsvJV5KBpcFBm0_-vnnfVyTHi2PWz9aIGHniVU_Km7lWsa9_ETH8ECJAecSv5PSEd8VkGZpXTb8X5fhu-4mQVPvCxONJMYxl97-1yqk4yzGwkvkvM3YArkH7-8mymzwtmf50xPffMVtMDPQWCeDfGlpygdmo"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<span class="font-label text-[9px] tracking-[0.2em] text-primary mb-2 block">2023 / VISUAL</span>
+<h3 class="font-headline text-lg font-light uppercase tracking-widest text-white">Brutalist_Flow</h3>
+</div>
+</div>
+<!-- Project 4 (Vertical) -->
+<div class="md:col-span-8 group relative aspect-auto h-80 md:h-auto bg-surface-container overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100 transition-all duration-700" alt="Cyan fluid gradient texture background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsgkD9hHIssHOh9u8rg_saayo47zeVhk7YxCSO-seb7TiD-0gs1VjPa72AAdWvQBfNEjym3iptpKmDYOSyNDyNAhu17ZauLxrUdgrUtgjad_4cyfpsULM37SGAlY9QWMY4wBmXocvMcHCLiBb1M7Im4APBJdLIbQMgNnn2xPYaubVoNsxDaCw-gU-U4W5F03axOhZC8UPqSjolzu8PRu62B6yABOfg6bZ-cSPvsX3tNXvPVbyEqrCtJYfLhNaS4D6sDL8u1nL0NI-c"/>
+<div class="absolute inset-0 bg-background/20"></div>
+<div class="absolute bottom-8 left-8">
+<span class="font-label text-[9px] tracking-[0.2em] text-primary mb-2 block">2022 / RESEARCH</span>
+<h3 class="font-headline text-2xl font-light uppercase tracking-widest text-white">Quantum_Optics</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section (Timeline) -->
+<section class="px-8 py-24 bg-surface-container-low relative overflow-hidden z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+<div class="md:col-span-4">
+<span class="font-label text-[10px] tracking-[0.3em] uppercase text-primary">02 / EVOLUTION</span>
+<h2 class="font-headline text-4xl font-light tracking-[0.05em] mt-4 uppercase">Career Path</h2>
+<p class="mt-8 text-neutral-500 font-light text-sm leading-relaxed max-w-xs">
+                        Tracing the digital trajectory from core engineering to creative direction. Each node represents a pivotal shift in tectonic methodology.
+                    </p>
+</div>
+<div class="md:col-span-8 relative">
+<!-- Vertical Timeline Line -->
+<div class="absolute left-0 top-0 bottom-0 w-[0.5px] bg-outline-variant/30 ml-[4.5px]"></div>
+<!-- Timeline Item 1 -->
+<div class="relative pl-12 mb-20 group">
+<div class="absolute left-0 top-1.5 w-[10px] h-[10px] bg-primary border-[0.5px] border-primary group-hover:scale-150 transition-transform"></div>
+<div class="flex flex-col md:flex-row md:justify-between items-start gap-2">
+<div>
+<h4 class="font-headline text-xl text-white tracking-widest uppercase font-light">Lead Digital Architect</h4>
+<p class="text-primary font-label text-[10px] tracking-[0.2em] mt-1">THE_KINETIC_MONOLITH / CURRENT</p>
+</div>
+<span class="text-neutral-500 font-label text-[10px] tracking-[0.15em] mt-2 md:mt-0 uppercase">PRESENT — 2021</span>
+</div>
+<p class="mt-4 text-neutral-400 font-light text-sm leading-relaxed max-w-2xl">
+                            Directing aesthetic strategy for high-end luxury interfaces. Implementing mathematical grid systems and generative brand identities.
+                        </p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-12 mb-20 group">
+<div class="absolute left-0 top-1.5 w-[10px] h-[10px] bg-transparent border-[0.5px] border-outline-variant group-hover:border-primary transition-colors"></div>
+<div class="flex flex-col md:flex-row md:justify-between items-start gap-2">
+<div>
+<h4 class="font-headline text-xl text-white tracking-widest uppercase font-light">Senior UI Designer</h4>
+<p class="text-neutral-500 font-label text-[10px] tracking-[0.2em] mt-1">VECTOR_STUDIOS / NYC</p>
+</div>
+<span class="text-neutral-500 font-label text-[10px] tracking-[0.15em] mt-2 md:mt-0 uppercase">2021 — 2018</span>
+</div>
+<p class="mt-4 text-neutral-400 font-light text-sm leading-relaxed max-w-2xl opacity-60">
+                            Pioneered dark-mode-first design systems for enterprise Fintech applications. Managed a team of 4 designers across three timezones.
+                        </p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-12 group">
+<div class="absolute left-0 top-1.5 w-[10px] h-[10px] bg-transparent border-[0.5px] border-outline-variant group-hover:border-primary transition-colors"></div>
+<div class="flex flex-col md:flex-row md:justify-between items-start gap-2">
+<div>
+<h4 class="font-headline text-xl text-white tracking-widest uppercase font-light">Visual Engineer</h4>
+<p class="text-neutral-500 font-label text-[10px] tracking-[0.2em] mt-1">BASE_LABS / LONDON</p>
+</div>
+<span class="text-neutral-500 font-label text-[10px] tracking-[0.15em] mt-2 md:mt-0 uppercase">2018 — 2016</span>
+</div>
+<p class="mt-4 text-neutral-400 font-light text-sm leading-relaxed max-w-2xl opacity-40">
+                            Development of high-performance frontend components using advanced CSS-in-JS methodologies and structural brutalist principles.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Expertise Section (Asymmetric Columns) -->
+<section class="px-8 py-24 max-w-7xl mx-auto border-t-[0.5px] border-outline-variant/20 relative z-10 bg-background">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<span class="font-label text-[10px] tracking-[0.3em] uppercase text-primary">03 / CAPABILITIES</span>
+<h2 class="font-headline text-2xl font-light tracking-[0.05em] mt-4 uppercase">System Logic</h2>
+</div>
+<div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-16">
+<div>
+<h5 class="text-primary font-label text-[10px] tracking-[0.2em] uppercase mb-4">I. INTERFACE DYNAMICS</h5>
+<p class="text-neutral-400 font-light text-sm leading-relaxed">
+                            Crafting pixel-perfect layouts anchored in architectural grids. Every spacing token is a calculated decision in a larger aesthetic ecosystem.
+                        </p>
+</div>
+<div>
+<h5 class="text-primary font-label text-[10px] tracking-[0.2em] uppercase mb-4">II. TYPOGRAPHIC STRUCTURE</h5>
+<p class="text-neutral-400 font-light text-sm leading-relaxed">
+                            Treating type as a structural material. High-tracking labels paired with heavy display heads create an editorial gallery atmosphere.
+                        </p>
+</div>
+<div>
+<h5 class="text-primary font-label text-[10px] tracking-[0.2em] uppercase mb-4">III. MOTION SYSTEMS</h5>
+<p class="text-neutral-400 font-light text-sm leading-relaxed">
+                            Developing subtle, high-end transitions using expo-out easing curves to ensure interactions feel weighted and premium.
+                        </p>
+</div>
+<div>
+<h5 class="text-primary font-label text-[10px] tracking-[0.2em] uppercase mb-4">IV. GENERATIVE DESIGN</h5>
+<p class="text-neutral-400 font-light text-sm leading-relaxed">
+                            Implementing mathematical patterns and "string art" geometries to bridge the gap between organic creative thought and digital precision.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
 </MainLayout>

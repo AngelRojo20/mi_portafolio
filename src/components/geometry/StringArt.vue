@@ -1,20 +1,23 @@
 <template>
-  <div class="string-art-container w-full h-full relative group flex items-center justify-center -translate-y-8" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-    <!-- Glow behind the art -->
-    <div class="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full scale-75 group-hover:scale-105 group-hover:bg-violet-500/20 transition-all duration-1000"></div>
-    
+  <div class="absolute inset-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
     <svg 
-      class="w-full h-full max-w-full drop-shadow-2xl transition-transform duration-700 ease-out group-hover:scale-[1.02]" 
-      viewBox="0 0 400 400" 
+      class="w-full h-full max-w-full" 
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
         <linearGradient id="stringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#3b82f6" />
+          <stop offset="0%" stop-color="#00ffff" />
           <stop offset="100%" stop-color="#8b5cf6" />
         </linearGradient>
         <filter id="glow">
-          <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+          <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="glow-intense">
+          <feGaussianBlur stdDeviation="15" result="coloredBlur"/>
           <feMerge>
             <feMergeNode in="coloredBlur"/>
             <feMergeNode in="SourceGraphic"/>
@@ -22,11 +25,8 @@
         </filter>
       </defs>
       
-      <!-- Base Circle -->
-      <circle cx="200" cy="200" r="180" class="stroke-slate-800/50 fill-none" stroke-width="1.5" stroke-dasharray="4 4" />
-      
-      <!-- Interactive String Lines -->
-      <g :style="{ transform: `translate(${offsetX}px, ${offsetY}px)`, transition: 'transform 0.15s cubic-bezier(0.2, 0, 0, 1)' }">
+      <!-- Parallax Group -->
+      <g :style="{ transform: `translate(${offsetX}px, ${offsetY}px)`, transition: 'transform 0.2s ease-out' }">
         <line 
           v-for="(line, index) in lines" 
           :key="index"
@@ -35,118 +35,162 @@
           :x2="line.x2" 
           :y2="line.y2" 
           stroke="url(#stringGrad)" 
-          class="transition-all duration-500"
+          class="transition-all duration-500 pointer-events-none"
           :style="{ 
             strokeWidth: line.active ? '1.5' : '0.5', 
-            opacity: line.active ? '1' : '0.4',
+            opacity: line.active ? '0.8' : '0.15',
             filter: line.active ? 'url(#glow)' : 'none'
           }"
         />
       </g>
       
-      <!-- Anchor Points -->
-      <circle 
-        v-for="(point, index) in points" 
-        :key="'p'+index"
-        :cx="point.x" 
-        :cy="point.y" 
-        r="2.5" 
-        class="fill-slate-600 transition-colors duration-300"
-        :class="{ 'fill-blue-400': isPointActive(index) }"
-      />
     </svg>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 
-const pointsCount = 48;
-const radius = 170;
-const center = 200;
-const points = ref([]);
+const pointsCount = 72; // Dense geometry
 const lines = ref([]);
 
 const offsetX = ref(0);
 const offsetY = ref(0);
-const activeIndex = ref(-1);
+const activeRadius = ref(200); // Hitbox pixel distance
 
-onMounted(() => {
-  // Generate points on the circle circumference
+const generateGeometry = () => {
+  const points = [];
+  lines.value = [];
+  
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  // Increase hit radius proportional to screen
+  activeRadius.value = Math.min(width, height) * 0.2;
+
+  // Dynamic radius based on window config pushing outward
+  const radiusX = width / 2 * 1.25; 
+  const radiusY = height / 2 * 1.25;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  
   for (let i = 0; i < pointsCount; i++) {
     const angle = (i * 2 * Math.PI) / pointsCount;
-    // adding a slight rotation offset (-Math.PI / 2) to start at top
-    points.value.push({
-      x: center + radius * Math.cos(angle - Math.PI / 2),
-      y: center + radius * Math.sin(angle - Math.PI / 2),
-      angle
+    points.push({
+      x: centerX + radiusX * Math.cos(angle - Math.PI / 2),
+      y: centerY + radiusY * Math.sin(angle - Math.PI / 2)
     });
   }
   
-  // Create geometric patterns (multiplying paths)
-  const multiplier = 21; 
+  const multiplier = 29; 
   for (let i = 0; i < pointsCount; i++) {
-    const start = points.value[i];
+    const start = points[i];
     const endIdx = (i * multiplier) % pointsCount;
-    const end = points.value[endIdx];
+    const end = points[endIdx];
     
     lines.value.push({
       x1: start.x,
       y1: start.y,
       x2: end.x,
       y2: end.y,
-      startIndex: i,
-      endIndex: endIdx,
       active: false
     });
   }
-});
+}
 
+let resizeTimer;
+const handleResize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(generateGeometry, 150);
+};
+
+// Math helper to find distance from a point to a line segment
+const pointToLineDistance = (px, py, x1, y1, x2, y2) => {
+  const A = px - x1;
+  const B = py - y1;
+  const C = x2 - x1;
+  const D = y2 - y1;
+
+  const dot = A * C + B * D;
+  const len_sq = C * C + D * D;
+  let param = -1;
+  if (len_sq !== 0) {
+      param = dot / len_sq;
+  }
+
+  let xx, yy;
+
+  if (param < 0) {
+    xx = x1;
+    yy = y1;
+  } else if (param > 1) {
+    xx = x2;
+    yy = y2;
+  } else {
+    xx = x1 + param * C;
+    yy = y1 + param * D;
+  }
+
+  const dx = px - xx;
+  const dy = py - yy;
+  return Math.sqrt(dx * dx + dy * dy);
+};
+
+// Use Request Animation Frame to throttle intense math
+let ticking = false;
 const handleMouseMove = (e) => {
-  const rect = e.currentTarget.getBoundingClientRect();
-  const x = e.clientX - rect.left - rect.width / 2;
-  const y = e.clientY - rect.top - rect.height / 2;
-  
-  // Parallax effect logic
-  offsetX.value = x * -0.05;
-  offsetY.value = y * -0.05;
-  
-  // Calculate polar coordinates for interactive highlight
-  let angle = Math.atan2(y, x) + Math.PI / 2;
-  if (angle < 0) angle += 2 * Math.PI;
-  
-  // Map angle to a point index
-  const hoveredIndex = Math.floor((angle / (2 * Math.PI)) * pointsCount) % pointsCount;
-  activeIndex.value = hoveredIndex;
-  
-  lines.value.forEach(line => {
-    // Math logic to highlight neighboring strings of the hovered region
-    const distToStart = Math.min(
-      Math.abs(line.startIndex - hoveredIndex),
-      pointsCount - Math.abs(line.startIndex - hoveredIndex)
-    );
-    const distToEnd = Math.min(
-      Math.abs(line.endIndex - hoveredIndex),
-      pointsCount - Math.abs(line.endIndex - hoveredIndex)
-    );
-    
-    line.active = distToStart < 4 || distToEnd < 4;
-  });
+  const px = e.clientX;
+  const py = e.clientY;
+
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      
+      // Calculate parallax offset based on distance from center
+      offsetX.value = (px - centerX) * -0.05;
+      offsetY.value = (py - centerY) * -0.05;
+      
+      // Subtract parallax from mouse to compare accurately with original string coordinates
+      const targetX = px - offsetX.value;
+      const targetY = py - offsetY.value;
+      const limit = activeRadius.value;
+      
+      // Batch updates
+      const updatedLines = lines.value.map(line => {
+        const dist = pointToLineDistance(targetX, targetY, line.x1, line.y1, line.x2, line.y2);
+        return {
+           ...line,
+           active: dist < limit
+        };
+      });
+      
+      lines.value = updatedLines;
+      ticking = false;
+    });
+    ticking = true;
+  }
 };
 
 const handleMouseLeave = () => {
   offsetX.value = 0;
   offsetY.value = 0;
-  activeIndex.value = -1;
-  lines.value.forEach(line => line.active = false);
+  lines.value = lines.value.map(line => ({ ...line, active: false }));
 };
 
-const isPointActive = (index) => {
-  if (activeIndex.value === -1) return false;
-  const dist = Math.min(
-    Math.abs(index - activeIndex.value),
-    pointsCount - Math.abs(index - activeIndex.value)
-  );
-  return dist < 4;
-};
+onMounted(() => {
+  generateGeometry();
+  // We use global windown listeners since the SVG is pointer-events-none completely!
+  window.addEventListener('resize', handleResize);
+  window.addEventListener('mousemove', handleMouseMove);
+  document.addEventListener('mouseleave', handleMouseLeave);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize);
+  window.removeEventListener('mousemove', handleMouseMove);
+  document.removeEventListener('mouseleave', handleMouseLeave);
+});
+
 </script>
