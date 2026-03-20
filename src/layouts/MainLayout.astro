@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import Nav from '../components/common/Nav.astro';
+import Footer from '../components/common/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Portafolio minimalista con Astro y Vue' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-[#0f172a] text-slate-50 antialiased min-h-screen flex flex-col selection:bg-blue-500/30">
+    <Nav />
+    <main class="flex-grow pt-24 pb-12 px-6 max-w-7xl mx-auto w-full">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

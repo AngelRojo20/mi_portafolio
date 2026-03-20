@@ -1,0 +1,57 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import StringArt from '../components/geometry/StringArt.vue';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import Button from '../components/common/Button.astro';
+---
+
+<MainLayout title="Mi Portafolio | Inicio">
+  <section class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 min-h-[70vh]">
+    <div class="flex-1 space-y-6">
+      <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-tight">
+        Hola, soy <br/>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-500">Desarrollador</span>
+      </h1>
+      <p class="text-xl text-slate-400 max-w-xl leading-relaxed">
+        Construyo experiencias web dinámicas usando tecnologías modernas como Astro, Vue.js y Tailwind CSS. 
+        Creo en la intersección donde la lógica profunda y el diseño exquisito convergen.
+      </p>
+      <div class="flex flex-wrap gap-4 pt-4">
+        <Button href="#proyectos" variant="primary">Ver Proyectos</Button>
+        <Button href="#contacto" variant="outline">Contacto</Button>
+      </div>
+    </div>
+    
+    <div class="flex-1 w-full max-w-[500px] aspect-square relative flex items-center justify-center">
+      <!-- StringArt Vue Component for Interactive Geometry -->
+      <StringArt client:load />
+    </div>
+  </section>
+
+  <section id="proyectos" class="mt-32">
+    <h2 class="text-3xl font-bold mb-12 flex items-center gap-4">
+      <span class="w-8 h-[2px] bg-blue-500 rounded-full"></span>
+      Trabajos Destacados
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <ProjectCard 
+        title="Sursum" 
+        description="Plataforma de gestión de recursos humanos y analítica de talento."
+        tags={['Vue.js', 'Tailwind CSS', 'Astro']}
+        link="#"
+      />
+      <ProjectCard 
+        title="Dashboard Financiero" 
+        description="Aplicación interactiva para control de gastos personales y proyecciones de inversión."
+        tags={['React', 'Next.js', 'PostgreSQL']}
+        link="#"
+      />
+      <ProjectCard 
+        title="E-Commerce Minimalista" 
+        description="Experiencia de compra ultrarrápida y optimizada enfocada en la conversión."
+        tags={['SvelteKit', 'Stripe', 'Tailwind']}
+        link="#"
+      />
+    </div>
+  </section>
+</MainLayout>
