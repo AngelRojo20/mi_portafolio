@@ -91,3 +91,44 @@
         transparent 40px
     );
 }
+
+/* Fondo arquitectónico reactivo (Opciones 1 + 2) */
+.ambient-grid-base {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M80 0H0V80' fill='none' stroke='rgba(193,255,254,0.045)' stroke-width='0.75'/%3E%3Cpath d='M0 4V-4M4 0H-4' fill='none' stroke='rgba(193,255,254,0.16)' stroke-width='0.8'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+}
+
+.ambient-grid-lit {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M80 0H0V80' fill='none' stroke='rgba(0,255,255,0.22)' stroke-width='0.85'/%3E%3Cpath d='M0 5V-5M5 0H-5' fill='none' stroke='rgba(193,255,254,0.55)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 400ms ease;
+    -webkit-mask-image: radial-gradient(340px circle at var(--mouse-x) var(--mouse-y), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+    mask-image: radial-gradient(340px circle at var(--mouse-x) var(--mouse-y), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+}
+
+.ambient-spotlight {
+    opacity: var(--spotlight-opacity, 0);
+    transition: opacity 450ms ease;
+    background: radial-gradient(
+        640px circle at var(--mouse-x) var(--mouse-y),
+        rgba(0, 255, 255, 0.085) 0%,
+        rgba(139, 92, 246, 0.05) 38%,
+        transparent 72%
+    );
+}
+
+.ambient-grain {
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+}
+
+.aura-cyan {
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.13) 0%, rgba(99, 186, 255, 0.05) 38%, transparent 70%);
+}
+
+.aura-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0, 255, 255, 0.04) 42%, transparent 72%);
+}

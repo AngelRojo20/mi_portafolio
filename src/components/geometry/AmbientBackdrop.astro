@@ -1,0 +1,71 @@
+---
+// Fondo arquitectónico fijo: grilla milimetrada con cruces (+), luz reactiva al cursor y grano sutil.
+---
+
+<div
+  id="ambient-backdrop"
+  class="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+  aria-hidden="true"
+  style="--mouse-x: 50vw; --mouse-y: 38vh; --spotlight-opacity: 0;"
+>
+  <!-- 1. Grilla arquitectónica base con cruces (+) muy tenues -->
+  <div class="absolute inset-0 ambient-grid-base"></div>
+
+  <!-- 2. Grilla iluminada en cyan revelada únicamente alrededor del cursor -->
+  <div class="absolute inset-0 ambient-grid-lit"></div>
+
+  <!-- 3. Halo ambiental suave (cyan -> violeta) que sigue el puntero -->
+  <div class="absolute inset-0 ambient-spotlight"></div>
+
+  <!-- 4. Textura de grano fino para eliminar el negro plano digital -->
+  <div class="absolute inset-0 ambient-grain"></div>
+</div>
+
+<script>
+  const backdrop = document.getElementById('ambient-backdrop');
+
+  if (backdrop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.38;
+    let currentX = targetX;
+    let currentY = targetY;
+    let rafId = 0;
+
+    const animate = () => {
+      // Interpolación suave para que la luz se sienta orgánica y fluida
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+
+      backdrop.style.setProperty('--mouse-x', `${currentX.toFixed(1)}px`);
+      backdrop.style.setProperty('--mouse-y', `${currentY.toFixed(1)}px`);
+
+      const stillMoving = Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4;
+      if (stillMoving) {
+        rafId = window.requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const scheduleFrame = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    window.addEventListener(
+      'mousemove',
+      (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        backdrop.style.setProperty('--spotlight-opacity', '1');
+        scheduleFrame();
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('mouseleave', () => {
+      backdrop.style.setProperty('--spotlight-opacity', '0');
+    });
+  }
+</script>

@@ -1,0 +1,153 @@
+---
+import type { ProjectVisualType } from '../../data/portfolio';
+
+interface Props {
+  visual: ProjectVisualType;
+}
+
+const { visual } = Astro.props;
+---
+
+<div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+  <div class="absolute inset-0 string-art opacity-45 group-hover:opacity-80 transition-opacity duration-700"></div>
+
+  {visual === 'logistics' && (
+    <svg
+      class="w-full h-full opacity-35 group-hover:opacity-75 transition-all duration-700 group-hover:scale-[1.03]"
+      viewBox="0 0 640 360"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMin meet"
+    >
+      <defs>
+        <radialGradient id="troficaGlow" cx="65%" cy="35%" r="55%">
+          <stop offset="0%" stop-color="#c1fffe" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0e0e0f" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#troficaGlow)" />
+      <!-- Arquitectura multi-app TROFICA -->
+      <path d="M120 85 L340 155 L520 75" stroke="#c1fffe" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="4 4" />
+      <path d="M180 235 L340 155 L500 220" stroke="#63baff" stroke-opacity="0.5" stroke-width="0.9" />
+      <path d="M340 55 L340 155" stroke="#c1fffe" stroke-opacity="0.55" stroke-width="0.9" />
+
+      <circle cx="340" cy="155" r="46" stroke="#c1fffe" stroke-opacity="0.35" stroke-width="0.8" />
+      <circle cx="340" cy="155" r="24" stroke="#c1fffe" stroke-opacity="0.7" stroke-width="1" fill="#0e0e0f" fill-opacity="0.7" />
+      <text x="340" y="159" text-anchor="middle" fill="#c1fffe" font-size="8" font-family="Inter, sans-serif" letter-spacing="2">API GO</text>
+
+      <rect x="64" y="64" width="112" height="34" stroke="#c1fffe" stroke-opacity="0.5" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="120" y="85" text-anchor="middle" fill="#e2e2e4" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">ADMIN ANGULAR</text>
+
+      <rect x="454" y="58" width="128" height="34" stroke="#c1fffe" stroke-opacity="0.5" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="518" y="79" text-anchor="middle" fill="#e2e2e4" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">PWA OPERADORES</text>
+
+      <rect x="112" y="218" width="126" height="34" stroke="#63baff" stroke-opacity="0.55" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="175" y="239" text-anchor="middle" fill="#e2e2e4" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">PWA AYUDANTES</text>
+
+      <rect x="436" y="204" width="142" height="34" stroke="#63baff" stroke-opacity="0.55" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="507" y="225" text-anchor="middle" fill="#e2e2e4" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">PWA CONSULTORES</text>
+
+      <circle cx="340" cy="55" r="4" fill="#c1fffe" />
+      <circle cx="120" cy="98" r="3" fill="#c1fffe" />
+      <circle cx="518" cy="92" r="3" fill="#c1fffe" />
+      <circle cx="175" cy="218" r="3" fill="#63baff" />
+      <circle cx="507" cy="204" r="3" fill="#63baff" />
+    </svg>
+  )}
+
+  {visual === 'hvac' && (
+    <svg
+      class="w-full h-full opacity-35 group-hover:opacity-75 transition-all duration-700 group-hover:scale-[1.03]"
+      viewBox="0 0 420 360"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMin meet"
+    >
+      <defs>
+        <radialGradient id="hvacGlow" cx="75%" cy="25%" r="60%">
+          <stop offset="0%" stop-color="#63baff" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0e0e0f" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="420" height="360" fill="url(#hvacGlow)" />
+      <!-- Curvas de flujo de climatización y grilla B2B -->
+      <path d="M20 90 C 120 40, 220 140, 400 70" stroke="#c1fffe" stroke-opacity="0.55" stroke-width="1" />
+      <path d="M20 125 C 120 75, 220 175, 400 105" stroke="#63baff" stroke-opacity="0.45" stroke-width="0.9" />
+      <path d="M20 160 C 120 110, 220 210, 400 140" stroke="#c1fffe" stroke-opacity="0.3" stroke-width="0.8" />
+      <rect x="236" y="42" width="144" height="86" stroke="#c1fffe" stroke-opacity="0.4" stroke-width="0.8" fill="#131314" fill-opacity="0.65" />
+      <line x1="252" y1="64" x2="344" y2="64" stroke="#c1fffe" stroke-opacity="0.7" stroke-width="1.2" />
+      <line x1="252" y1="80" x2="362" y2="80" stroke="#e2e2e4" stroke-opacity="0.3" stroke-width="0.8" />
+      <line x1="252" y1="94" x2="332" y2="94" stroke="#e2e2e4" stroke-opacity="0.3" stroke-width="0.8" />
+      <rect x="252" y="106" width="54" height="12" fill="#c1fffe" fill-opacity="0.25" stroke="#c1fffe" stroke-opacity="0.6" stroke-width="0.6" />
+    </svg>
+  )}
+
+  {visual === 'pwa' && (
+    <svg
+      class="w-full h-full opacity-35 group-hover:opacity-75 transition-all duration-700 group-hover:scale-[1.03]"
+      viewBox="0 0 420 360"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMin meet"
+    >
+      <defs>
+        <radialGradient id="pwaGlow" cx="72%" cy="30%" r="55%">
+          <stop offset="0%" stop-color="#c1fffe" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#0e0e0f" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="420" height="360" fill="url(#pwaGlow)" />
+      <!-- Flujo móvil: Fotos -> PDF local -->
+      <rect x="195" y="34" width="110" height="175" stroke="#c1fffe" stroke-opacity="0.55" stroke-width="1" fill="#131314" fill-opacity="0.75" />
+      <rect x="210" y="54" width="36" height="44" stroke="#63baff" stroke-opacity="0.6" stroke-width="0.8" />
+      <rect x="254" y="54" width="36" height="44" stroke="#63baff" stroke-opacity="0.45" stroke-width="0.8" />
+      <path d="M250 112 L250 132" stroke="#c1fffe" stroke-opacity="0.75" stroke-width="1" />
+      <rect x="212" y="138" width="76" height="52" stroke="#c1fffe" stroke-opacity="0.75" stroke-width="0.9" fill="#c1fffe" fill-opacity="0.08" />
+      <text x="250" y="168" text-anchor="middle" fill="#c1fffe" font-size="10" font-family="Inter, sans-serif" letter-spacing="2">PDF</text>
+      <rect x="318" y="64" width="78" height="24" stroke="#c1fffe" stroke-opacity="0.4" stroke-width="0.7" fill="#0e0e0f" fill-opacity="0.75" />
+      <text x="357" y="79" text-anchor="middle" fill="#c1fffe" font-size="7" font-family="Inter, sans-serif" letter-spacing="1.5">OFFLINE</text>
+    </svg>
+  )}
+
+  {visual === 'ai' && (
+    <svg
+      class="w-full h-full opacity-35 group-hover:opacity-75 transition-all duration-700 group-hover:scale-[1.03]"
+      viewBox="0 0 640 360"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMin meet"
+    >
+      <defs>
+        <radialGradient id="aiGlow" cx="62%" cy="38%" r="55%">
+          <stop offset="0%" stop-color="#63baff" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0e0e0f" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#aiGlow)" />
+      <!-- Pipeline Git Commit -> Ollama Local -> Taxonomía -->
+      <rect x="74" y="92" width="136" height="44" stroke="#e2e2e4" stroke-opacity="0.4" stroke-width="0.8" fill="#131314" fill-opacity="0.75" />
+      <text x="142" y="118" text-anchor="middle" fill="#e2e2e4" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">GIT COMMIT INPUT</text>
+
+      <line x1="210" y1="114" x2="278" y2="114" stroke="#c1fffe" stroke-opacity="0.6" stroke-width="1" />
+
+      <rect x="278" y="80" width="144" height="68" stroke="#c1fffe" stroke-opacity="0.7" stroke-width="1" fill="#0e0e0f" fill-opacity="0.85" />
+      <text x="350" y="109" text-anchor="middle" fill="#c1fffe" font-size="9" font-family="Inter, sans-serif" letter-spacing="2">OLLAMA LLM</text>
+      <text x="350" y="126" text-anchor="middle" fill="#adaaab" font-size="7" font-family="Inter, sans-serif" letter-spacing="1.4">QWEN 2.5 · LOCAL</text>
+
+      <path d="M422 98 L492 68" stroke="#c1fffe" stroke-opacity="0.55" stroke-width="0.9" />
+      <path d="M422 114 L492 114" stroke="#63baff" stroke-opacity="0.65" stroke-width="0.9" />
+      <path d="M422 130 L492 160" stroke="#c1fffe" stroke-opacity="0.45" stroke-width="0.9" />
+
+      <rect x="492" y="54" width="84" height="24" stroke="#c1fffe" stroke-opacity="0.5" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="534" y="69" text-anchor="middle" fill="#c1fffe" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">FEAT</text>
+
+      <rect x="492" y="102" width="84" height="24" stroke="#63baff" stroke-opacity="0.6" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="534" y="117" text-anchor="middle" fill="#63baff" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">FIX</text>
+
+      <rect x="492" y="150" width="84" height="24" stroke="#e2e2e4" stroke-opacity="0.35" stroke-width="0.8" fill="#131314" fill-opacity="0.8" />
+      <text x="534" y="165" text-anchor="middle" fill="#e2e2e4" font-size="8" font-family="Inter, sans-serif" letter-spacing="1.5">REFACTOR</text>
+    </svg>
+  )}
+
+  <div class="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/20"></div>
+</div>

@@ -2,20 +2,46 @@
 import '../styles/global.css';
 import Nav from '../components/common/Nav.astro';
 import Footer from '../components/common/Footer.astro';
+import AmbientBackdrop from '../components/geometry/AmbientBackdrop.astro';
+import { PROFILE } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.fullName} | Desarrollador Full-Stack`,
+  description = PROFILE.tagline,
+} = Astro.props;
 ---
 
 <!doctype html>
-<html class="dark" lang="en">
+<html class="dark scroll-smooth" lang="es">
   <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>THE_ARCHITECT | Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;800&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-background text-on-background font-body selection:bg-primary/30 selection:text-primary min-h-screen border-none m-0 p-0 overflow-x-hidden">
+  <body class="bg-background text-on-background font-body selection:bg-primary/30 selection:text-primary min-h-screen border-none m-0 p-0 overflow-x-hidden relative">
+    <AmbientBackdrop />
     <Nav />
-    <slot />
+    <div class="relative z-10">
+      <slot />
+    </div>
     <Footer />
   </body>
 </html>
